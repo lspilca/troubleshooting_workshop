@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: riding-school-workshop
+  datasource:
+    url: jdbc:h2:mem:ridingschool;DB_CLOSE_DELAY=-1;MODE=LEGACY
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        generate_statistics: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+  max-http-request-header-size: 512KB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ["health","info","metrics","threaddump","heapdump","env"]
+
+#logging:
+#  level:
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.orm.jdbc.bind: TRACE
+#    com.ridingschool: DEBUG
+
+# H2 console
+spring.h2.console.enabled: true
+spring.h2.console.path: /h2-console
+
+exercises:
+  ex1:
+    enabled: true
+  ex2:
+    enabled: true
+  ex3:
+    enabled: true
+  ex4:
+    enabled: true
+  ex5:
+    enabled: true
